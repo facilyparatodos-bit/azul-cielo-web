@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preparando tu descarga — 10 segundos</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: #1e293b;
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+    .anuncio {
+      background: #0f172a;
+      border: 1px dashed #64748b;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .contador {
+      font-size: 48px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin: 10px 0;
+    }
+    .btn-final {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: #10b981;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .btn-final.listo {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .volver {
+      display: block;
+      margin-top: 16px;
+      color: #94a3b8;
+      font-size: 14px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p>Tu regalo gratis está por habilitarse</p>
+    <h1 id="titulo">Producto digital</h1>
+
+    <div class="anuncio">ANUNCIO 1 (Banner de espera)</div>
+
+    <div class="contador" id="segundos">10</div>
+    <p id="estado">Espera 10 segundos mientras se muestra el anuncio...</p>
+
+    <div class="anuncio">ANUNCIO 2 (In-Page Push / Patrocinio)</div>
+
+    <a id="btn-descarga" class="btn-final" href="#" download>
+      Esperando 10 segundos...
+    </a>
+
+    <a class="volver" href="index.html">← Volver a los artículos</a>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const titulo = params.get("titulo") || "Producto digital gratis";
+    const archivo = params.get("archivo") || "#";
+
+    document.getElementById("titulo").textContent = titulo;
+
+    let restante = 10;
+    const contadorEl = document.getElementById("segundos");
+    const estadoEl = document.getElementById("estado");
+    const btnEl = document.getElementById("btn-descarga");
+
+    const timer = setInterval(() => {
+      restante -= 1;
+      contadorEl.textContent = Math.max(restante, 0);
+
+      if (restante <= 0) {
+        clearInterval(timer);
+        estadoEl.textContent = "¡Listo! Ya puedes descargar tu archivo.";
+        btnEl.href = archivo;
+        btnEl.textContent = "Descargar archivo ahora";
+        btnEl.classList.add("listo");
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
