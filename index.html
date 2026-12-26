@@ -3,71 +3,176 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azul Cielo — Frases, Fe y Desarrollo Personal</title>
+  <title>Azul Cielo — Frases, Paz y Reflexiones Diarias</title>
   <style>
+    :root {
+      --cielo-top: #dceef8;
+      --cielo-mid: #eef6fb;
+      --cielo-base: #f9fbfd;
+      --superficie: rgba(255, 255, 255, 0.92);
+      --borde: rgba(120, 160, 190, 0.24);
+      --texto: #1e2d3d;
+      --texto-suave: #5b7288;
+      --acento: #4a7fa5;
+      --acento-hover: #2d5f82;
+      --dorado: #b8965c;
+      --pinterest: #c93b4b;
+      --sombra: 0 12px 32px rgba(30, 62, 92, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #f4f6f8;
-      color: #1f2933;
+      min-height: 100vh;
+      font-family: "Georgia", "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), transparent 45%),
+        linear-gradient(180deg, var(--cielo-top) 0%, var(--cielo-mid) 38%, var(--cielo-base) 100%);
+      color: var(--texto);
       line-height: 1.65;
     }
-    .caja {
-      max-width: 780px;
+
+    .contenedor {
+      max-width: 720px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 28px 18px 72px;
     }
-    .hero, .articulo {
-      background: #ffffff;
-      border: 1px solid #dce3ea;
-      border-radius: 16px;
-      padding: 22px;
+
+    .hero {
+      background: var(--superficie);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--borde);
+      border-radius: 26px;
+      padding: 30px 24px;
+      box-shadow: var(--sombra);
+      text-align: center;
       margin-bottom: 20px;
     }
+
+    .sello {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 2.15rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--texto);
+    }
+
+    .hero p {
+      margin: 0 auto 20px;
+      max-width: 520px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.96rem;
+      color: var(--texto-suave);
+    }
+
     .btn-pinterest {
       display: inline-block;
-      margin-top: 10px;
-      background: #e60023;
-      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--pinterest);
+      color: #ffffff;
       text-decoration: none;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(201, 59, 75, 0.18);
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
+
+    .btn-pinterest:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
     .anuncio {
-      background: #eef3f7;
-      border: 1px dashed #9fb3c8;
-      border-radius: 12px;
-      padding: 14px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px dashed rgba(120, 160, 190, 0.45);
+      border-radius: 18px;
+      padding: 14px 16px;
       text-align: center;
-      color: #486581;
-      font-size: 14px;
-      margin: 16px 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--texto-suave);
+      font-size: 13px;
+      margin: 18px 0;
     }
-    .regalo-box {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid #e4e7eb;
+
+    .lista-articulos {
+      display: grid;
+      gap: 14px;
     }
-    .btn-descargar {
-      display: inline-block;
-      background: #2b6cb0;
-      color: #fff;
+
+    .tarjeta-articulo {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-left: 3px solid var(--dorado);
+      border-radius: 20px;
+      box-shadow: var(--sombra);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tarjeta-articulo:hover {
+      transform: translateY(-2px);
+      border-left-color: var(--acento);
+      box-shadow: 0 16px 34px rgba(30, 62, 92, 0.1);
+    }
+
+    .articulo-titulo {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 500;
+      line-height: 1.38;
+    }
+
+    .titulo-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 22px 24px;
+      color: var(--texto);
       text-decoration: none;
-      font-weight: 700;
-      padding: 11px 18px;
-      border-radius: 10px;
+    }
+
+    .titulo-link::after {
+      content: "→";
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.05rem;
+      color: var(--acento);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .titulo-link:hover,
+    .titulo-link:focus {
+      color: var(--acento-hover);
+    }
+
+    .titulo-link:hover::after {
+      transform: translateX(4px);
     }
   </style>
 </head>
 <body>
-  <div class="caja">
-    <!-- INICIO + DESCRIPCIÓN + PINTEREST -->
+  <div class="contenedor">
     <section class="hero">
+      <div class="sello">Editorial · Fe &amp; Calma</div>
       <h1>Azul Cielo</h1>
       <p>
-        Hola, qué alegría tenerte aquí. Este espacio reúne reflexiones, frases inspiradoras y
-        versículos para acompañar tu desarrollo personal, tu fe y tu paz diaria[cite: 1].
+        Hola, qué alegría tenerte aquí. Este espacio reúne reflexiones, frases inspiradoras y versículos para acompañar tu desarrollo personal, tu fe y tu paz diaria.
       </p>
       <a class="btn-pinterest" href="https://www.pinterest.com/azuucielo/" target="_blank" rel="noopener">
         Ver mi cuenta en Pinterest (@azuucielo)
@@ -76,47 +181,41 @@
 
     <div class="anuncio">ANUNCIO SUPERIOR (Pega aquí tu banner o in-page push)</div>
 
-    <!-- ARTÍCULO 1 -->
-    <article class="articulo">
-      <h2>Filipenses 4:13 — Cuando sientes que ya no te alcanzan las fuerzas</h2>
-      <p>
-        A veces avanzar no es correr más rápido, sino sostenerse un día más. Respira, haz lo que
-        está en tus manos hoy y suelta el peso que no te toca cargar sola.
-      </p>
-      <div class="anuncio">ANUNCIO DENTRO DEL ARTÍCULO</div>
+    <main class="lista-articulos">
+      <article class="tarjeta-articulo">
+        <h2 class="articulo-titulo">
+          <a class="titulo-link" href="/filipenses-4-13/">
+            Cuando sientes que ya no te alcanzan las fuerzas (Filipenses 4:13)
+          </a>
+        </h2>
+      </article>
 
-      <div class="regalo-box">
-        <strong>Producto digital gratis:</strong> Fondo 4K Filipenses 4:13 (celular)
-        <br /><br />
-        <a
-          class="btn-descargar"
-          href="descargar.html?titulo=Fondo%204K%20Filipenses%204:13&archivo=https://TU-ENLACE-REAL.com/fondo.png"
-        >
-          Descargar gratis (ver anuncio de 10s)
-        </a>
-      </div>
-    </article>
+      <article class="tarjeta-articulo">
+        <h2 class="articulo-titulo">
+          <a class="titulo-link" href="/corazon-agradecido/">
+            Por qué el mejor adorno sigue siendo un corazón agradecido
+          </a>
+        </h2>
+      </article>
 
-    <!-- ARTÍCULO 2 -->
-    <article class="articulo">
-      <h2>El mejor adorno es un corazón agradecido</h2>
-      <p>
-        La gratitud no ignora lo difícil; te ayuda a reconocer lo que sí sigue firme y a cuidar
-        tu mente en medio del ruido.
-      </p>
-      <div class="anuncio">ANUNCIO DENTRO DEL ARTÍCULO</div>
+      <article class="tarjeta-articulo">
+        <h2 class="articulo-titulo">
+          <a class="titulo-link" href="/vivir-el-presente/">
+            Cómo volver al momento presente cuando la mente se adelanta
+          </a>
+        </h2>
+      </article>
 
-      <div class="regalo-box">
-        <strong>Producto digital gratis:</strong> Guía PDF de 7 días de gratitud
-        <br /><br />
-        <a
-          class="btn-descargar"
-          href="descargar.html?titulo=Guia%20PDF%20de%20Gratitud&archivo=https://TU-ENLACE-REAL.com/guia.pdf"
-        >
-          Descargar gratis (ver anuncio de 10s)
-        </a>
-      </div>
-    </article>
+      <article class="tarjeta-articulo">
+        <h2 class="articulo-titulo">
+          <a class="titulo-link" href="/no-hacer-suposiciones/">
+            Dejar de hacer suposiciones: paz mental en relaciones y trabajo
+          </a>
+        </h2>
+      </article>
+    </main>
+
+    <div class="anuncio">ANUNCIO INFERIOR</div>
   </div>
 </body>
 </html>
