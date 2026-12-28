@@ -1,47 +1,269 @@
->
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azul Cielo — Frases, Paz y Reflexiones Diarias</title>
+  <title>Azul Cielo — Nuevo Comienzo, Gratitud y Metas</title>
   <style>
     :root {
-      --cielo-top: #dceef8;
-      --cielo-mid: #eef6fb;
-      --cielo-base: #f9fbfd;
-      --superficie: rgba(255, 255, 255, 0.92);
-      --borde: rgba(120, 160, 190, 0.24);
-      --texto: #1e2d3d;
-      --texto-suave: #5b7288;
-      --acento: #4a7fa5;
-      --acento-hover: #2d5f82;
-      --dorado: #b8965c;
+      --cielo-1: #cbe5f5;
+      --cielo-2: #e7f3fa;
+      --cielo-3: #f7fbfe;
+      --bruma-dorada: rgba(212, 178, 118, 0.24);
+      --bruma-azul: rgba(93, 152, 196, 0.22);
+      --superficie: rgba(255, 255, 255, 0.88);
+      --borde: rgba(110, 154, 188, 0.26);
+      --texto: #192938;
+      --texto-suave: #546e84;
+      --acento: #3b76a1;
+      --acento-oscuro: #245274;
+      --dorado: #b38e4d;
       --pinterest: #c93b4b;
-      --sombra: 0 12px 32px rgba(30, 62, 92, 0.06);
+      --sombra: 0 18px 45px rgba(24, 56, 84, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
       font-family: "Georgia", "Times New Roman", serif;
-      background:
-        radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), transparent 45%),
-        linear-gradient(180deg, var(--cielo-top) 0%, var(--cielo-mid) 38%, var(--cielo-base) 100%);
       color: var(--texto);
-      line-height: 1.65;
+      line-height: 1.7;
+      background:
+        radial-gradient(circle at 12% 8%, var(--bruma-dorada), transparent 42%),
+        radial-gradient(circle at 90% 18%, var(--bruma-azul), transparent 46%),
+        linear-gradient(175deg, var(--cielo-1) 0%, var(--cielo-2) 42%, var(--cielo-3) 100%);
     }
 
     .contenedor {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 28px 18px 72px;
+      padding: 32px 18px 78px;
     }
 
     .hero {
       background: var(--superficie);
-      backdrop-filter: blur(10px);
-      border: 1px
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--borde);
+      border-radius: 28px;
+      padding: 34px 26px;
+      box-shadow: var(--sombra);
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--dorado), var(--acento), transparent);
+    }
+
+    .sello {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 2.25rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .hero p {
+      margin: 0 auto 22px;
+      max-width: 520px;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--texto-suave);
+      font-size: 0.98rem;
+    }
+
+    .btn-pinterest {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--pinterest);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(201, 59, 75, 0.2);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-pinterest:hover { transform: translateY(-2px); opacity: 0.96; }
+
+    .anuncio {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px dashed rgba(110, 154, 188, 0.5);
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--texto-suave);
+      font-size: 13px;
+      margin: 18px 0;
+    }
+
+    .tarjeta-destacada {
+      background: var(--superficie);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--borde);
+      border-left: 4px solid var(--dorado);
+      border-radius: 24px;
+      box-shadow: var(--sombra);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-left-color 0.22s ease;
+    }
+
+    .tarjeta-destacada:hover {
+      transform: translateY(-3px);
+      border-left-color: var(--acento);
+      box-shadow: 0 22px 48px rgba(24, 56, 84, 0.12);
+    }
+
+    .link-articulo {
+      display: block;
+      padding: 26px 26px;
+      text-decoration: none;
+      color: var(--texto);
+    }
+
+    .etiqueta {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--acento);
+      margin-bottom: 8px;
+    }
+
+    .titulo {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .bajada {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+    }
+
+    .leer {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--acento-oscuro);
+    }
+
+    .seccion-subtitulo {
+      margin: 28px 0 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+      font-weight: 700;
+    }
+
+    .mas-articulos {
+      display: grid;
+      gap: 14px;
+    }
+
+    .tarjeta-mini {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-left: 3px solid var(--acento);
+      border-radius: 20px;
+      box-shadow: var(--sombra);
+      transition: transform 0.2s ease, border-left-color 0.2s ease;
+    }
+
+    .tarjeta-mini:hover {
+      transform: translateY(-2px);
+      border-left-color: var(--dorado);
+    }
+
+    .tarjeta-mini a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      text-decoration: none;
+      color: var(--texto);
+      font-size: 1.12rem;
+    }
+
+    .tarjeta-mini a::after {
+      content: "→";
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--acento);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <section class="hero">
+      <div class="sello">Edición Nuevo Comienzo · Azul Cielo</div>
+      <h1>Azul Cielo</h1>
+      <p>
+        Un refugio luminoso para respirar, agradecer lo vivido y empezar este ciclo con intención, calma y dirección.
+      </p>
+      <a class="btn-pinterest" href="https://www.pinterest.com/azuucielo/" target="_blank" rel="noopener">
+        Ver mi cuenta en Pinterest (@azuucielo)
+      </a>
+    </section>
+
+    <div class="anuncio">ANUNCIO SUPERIOR (Pega aquí tu banner o in-page push)</div>
+
+    <main>
+      <article class="tarjeta-destacada">
+        <a class="link-articulo" href="/nuevo-comienzo/">
+          <span class="etiqueta">Artículo principal</span>
+          <h2 class="titulo">
+            Nuevo comienzo: por qué este año merece una versión más consciente, agradecida y firme de ti
+          </h2>
+          <p class="bajada">
+            Una guía completa para honrar lo que ya pasó, cultivar gratitud real, definir metas que sí se cumplen y dar tu primer paso hoy.
+          </p>
+          <span class="leer">Leer artículo completo →</span>
+        </a>
+      </article>
+
+      <div class="seccion-subtitulo">Próximas lecturas</div>
+      <section class="mas-articulos" aria-label="Más artículos">
+        <!-- Agrega aquí futuras tarjetas:
+        <article class="tarjeta-mini">
+          <a href="/tu-carpeta/">Título de tu nuevo artículo</a>
+        </article>
+        -->
+      </section>
+    </main>
+
+    <div class="anuncio">ANUNCIO INFERIOR</div>
+  </div>
+</body>
+</html>
