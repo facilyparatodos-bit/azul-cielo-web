@@ -38,6 +38,7 @@
       background: #10b981;
       color: #fff;
       text-decoration: none;
+      font-size: 16px;
       font-weight: 800;
       opacity: 0.4;
       pointer-events: none;
@@ -61,9 +62,9 @@
     <h1 id="titulo">Regalo: Nuevo Comienzo</h1>
 
     <div class="contador" id="segundos">10</div>
-    <p id="estado">Espera 10 segundos mientras se prepara tu enlace...</p>
+    <p id="estado">Espera 10 segundos mientras se prepara tu descarga...</p>
 
-    <a id="btn-descarga" class="btn-final" href="#" rel="noopener">
+    <a id="btn-descarga" class="btn-final" href="#" download="regalo-1.pdf">
       Esperando 10 segundos...
     </a>
 
@@ -100,9 +101,7 @@
         clearInterval(timer);
         estadoEl.textContent = "¡Listo! Ya puedes descargar tu archivo.";
         btnEl.href = archivo;
-        btnEl.target = "_blank";
-        btnEl.rel = "noopener";
-        btnEl.removeAttribute("download");
+        btnEl.setAttribute("download", "regalo-1.pdf");
         btnEl.textContent = "Descargar archivo ahora";
         btnEl.classList.add("listo");
       }
