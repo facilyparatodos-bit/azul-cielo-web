@@ -58,7 +58,7 @@
 <body>
   <main class="card">
     <p>Tu regalo gratis está por habilitarse</p>
-    <h1 id="titulo">Producto digital</h1>
+    <h1 id="titulo">Regalo: Nuevo Comienzo</h1>
 
     <div class="contador" id="segundos">10</div>
     <p id="estado">Espera 10 segundos mientras se prepara tu enlace...</p>
@@ -72,15 +72,18 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const titulo = params.get("titulo") || "Producto digital gratis";
-    const archivoRaw = params.get("archivo") || "./regalo-1.pdf";
+    const titulo = params.get("titulo") || "Regalo: Nuevo Comienzo";
+    const archivoRaw = (params.get("archivo") || "").trim();
 
     document.getElementById("titulo").textContent = titulo;
 
+    const esEjemploRoto = archivoRaw.includes("tu-enlace-real.com");
     const esRutaValida =
-      archivoRaw.startsWith("/") ||
-      archivoRaw.startsWith("./") ||
-      archivoRaw.startsWith("https://");
+      !esEjemploRoto &&
+      (archivoRaw.startsWith("/") ||
+        archivoRaw.startsWith("./") ||
+        archivoRaw.startsWith("https://personapositiva.com/") ||
+        archivoRaw.startsWith("https://facilyparatodos-bit.github.io/"));
 
     const archivo = esRutaValida ? archivoRaw : "./regalo-1.pdf";
 
