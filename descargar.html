@@ -37,11 +37,13 @@
       border-radius: 12px;
       background: #10b981;
       color: #fff;
+      border: none;
       text-decoration: none;
       font-size: 16px;
       font-weight: 800;
       opacity: 0.4;
       pointer-events: none;
+      cursor: pointer;
     }
     .btn-final.listo {
       opacity: 1;
@@ -64,9 +66,9 @@
     <div class="contador" id="segundos">10</div>
     <p id="estado">Espera 10 segundos mientras se prepara tu descarga...</p>
 
-    <a id="btn-descarga" class="btn-final" href="#" download="regalo-1.pdf">
+    <button id="btn-descarga" class="btn-final" type="button" disabled>
       Esperando 10 segundos...
-    </a>
+    </button>
 
     <a class="volver" href="index.html">← Volver a los artículos</a>
   </main>
@@ -100,12 +102,41 @@
       if (restante <= 0) {
         clearInterval(timer);
         estadoEl.textContent = "¡Listo! Ya puedes descargar tu archivo.";
-        btnEl.href = archivo;
-        btnEl.setAttribute("download", "regalo-1.pdf");
+        btnEl.disabled = false;
         btnEl.textContent = "Descargar archivo ahora";
         btnEl.classList.add("listo");
       }
     }, 1000);
+
+    btnEl.addEventListener("click", async () => {
+      btnEl.disabled = true;
+      btnEl.textContent = "Descargando...";
+
+      try {
+        const resp = await fetch(archivo);
+        if (!resp.ok) throw new Error("No se encontró el archivo");
+        const blob = await resp.blob();
+        const urlBlob = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = urlBlob;
+        a.download = "regalo-1.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        setTimeout(() => URL.revokeObjectURL(urlBlob), 2000);
+        btnEl.textContent = "Descarga iniciada";
+      } catch (err) {
+        // Respaldo por si el navegador bloquea fetch
+        window.location.href = archivo;
+      } finally {
+        setTimeout(() => {
+          btnEl.disabled = false;
+          btnEl.textContent = "Descargar archivo ahora";
+        }, 2500);
+      }
+    });
   </script>
 
   <script>(function(s){s.dataset.zone='12597115',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
