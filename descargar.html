@@ -73,17 +73,16 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const titulo = params.get("titulo") || "Producto digital gratis";
-    const archivoRaw = params.get("archivo") || "";
+    const archivoRaw = params.get("archivo") || "./regalo-1.pdf";
 
     document.getElementById("titulo").textContent = titulo;
 
-    // Evita rutas vacías o peligrosas (como javascript:)
     const esRutaValida =
       archivoRaw.startsWith("/") ||
       archivoRaw.startsWith("./") ||
       archivoRaw.startsWith("https://");
 
-    const archivo = esRutaValida ? archivoRaw : "";
+    const archivo = esRutaValida ? archivoRaw : "./regalo-1.pdf";
 
     let restante = 10;
     const contadorEl = document.getElementById("segundos");
@@ -96,16 +95,11 @@
 
       if (restante <= 0) {
         clearInterval(timer);
-
-        if (!archivo) {
-          estadoEl.textContent = "No se encontró el archivo en el enlace.";
-          btnEl.textContent = "Enlace no disponible";
-          return;
-        }
-
         estadoEl.textContent = "¡Listo! Ya puedes descargar tu archivo.";
         btnEl.href = archivo;
-        btnEl.setAttribute("download", "");
+        btnEl.target = "_blank";
+        btnEl.rel = "noopener";
+        btnEl.removeAttribute("download");
         btnEl.textContent = "Descargar archivo ahora";
         btnEl.classList.add("listo");
       }
