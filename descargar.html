@@ -24,15 +24,6 @@
       padding: 24px;
       text-align: center;
     }
-    .anuncio {
-      background: #0f172a;
-      border: 1px dashed #64748b;
-      border-radius: 12px;
-      padding: 16px;
-      margin: 16px 0;
-      color: #cbd5e1;
-      font-size: 14px;
-    }
     .contador {
       font-size: 48px;
       font-weight: 800;
@@ -41,7 +32,7 @@
     }
     .btn-final {
       display: inline-block;
-      margin-top: 10px;
+      margin-top: 14px;
       padding: 13px 22px;
       border-radius: 12px;
       background: #10b981;
@@ -69,14 +60,10 @@
     <p>Tu regalo gratis está por habilitarse</p>
     <h1 id="titulo">Producto digital</h1>
 
-    <div 
-
     <div class="contador" id="segundos">10</div>
-    <p id="estado">Espera 10 segundos mientras se muestra el anuncio...</p>
+    <p id="estado">Espera 10 segundos mientras se prepara tu enlace...</p>
 
-    <div 
-
-    <a id="btn-descarga" class="btn-final" href="#" download>
+    <a id="btn-descarga" class="btn-final" href="#" rel="noopener">
       Esperando 10 segundos...
     </a>
 
@@ -86,9 +73,17 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const titulo = params.get("titulo") || "Producto digital gratis";
-    const archivo = params.get("archivo") || "#";
+    const archivoRaw = params.get("archivo") || "";
 
     document.getElementById("titulo").textContent = titulo;
+
+    // Evita rutas vacías o peligrosas (como javascript:)
+    const esRutaValida =
+      archivoRaw.startsWith("/") ||
+      archivoRaw.startsWith("./") ||
+      archivoRaw.startsWith("https://");
+
+    const archivo = esRutaValida ? archivoRaw : "";
 
     let restante = 10;
     const contadorEl = document.getElementById("segundos");
@@ -101,13 +96,23 @@
 
       if (restante <= 0) {
         clearInterval(timer);
+
+        if (!archivo) {
+          estadoEl.textContent = "No se encontró el archivo en el enlace.";
+          btnEl.textContent = "Enlace no disponible";
+          return;
+        }
+
         estadoEl.textContent = "¡Listo! Ya puedes descargar tu archivo.";
         btnEl.href = archivo;
+        btnEl.setAttribute("download", "");
         btnEl.textContent = "Descargar archivo ahora";
         btnEl.classList.add("listo");
       }
     }, 1000);
   </script>
-</body> <script>(function(s){s.dataset.zone='12597115',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-</html> <script>(function(s){s.dataset.zone='12597360',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
+  <script>(function(s){s.dataset.zone='12597115',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <script>(function(s){s.dataset.zone='12597360',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</body>
+</html>
